@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Savings Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <span class="logo">Savings Tracker</span>
+      <button class="btn" id="newGoalBtn">+ New goal</button>
+    </header>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section id="dashboard">
+        <div class="stats">
+          <div class="stat hero">
+            <h2>Total savings</h2>
+            <p id="totalSaved"></p>
+          </div>
+          <div class="stat">
+            <h2>Active goals</h2>
+            <p id="activeCount" class="orange"></p>
+          </div>
+          <div class="stat">
+            <h2>Goals completed</h2>
+            <p id="doneCount" class="green"></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Monthly deposits</h2>
+          <div id="chart" class="chart"></div>
+        </div>
+
+        <div class="goals-head">
+          <h2>Your goals</h2>
+          <div class="tools">
+            <label
+              >Filters
+              <select id="filter">
+                <option value="all">All goals</option>
+                <option value="progress">In progress</option>
+                <option value="done">Completed</option>
+                <option value="new">Not started</option>
+              </select>
+            </label>
+            <label
+              >Sort by
+              <select id="sort">
+                <option value="recent">Recently added</option>
+                <option value="deadline">Deadline</option>
+                <option value="progress">Progress</option>
+                <option value="amount">Amount saved</option>
+                <option value="name">Alphabetical</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="goals" class="grid"></div>
+      </section>
+
+      <!-- GOAL DETAIL -->
+      <section id="detail" hidden>
+        <button class="btn ghost" id="backBtn">← Back to goals</button>
+        <div class="panel" id="detailBox"></div>
+        <div class="actions">
+          <button class="btn" id="depositBtn">Add deposit</button>
+          <button class="btn ghost" id="editBtn">Edit goal</button>
+          <button class="btn danger" id="deleteBtn">Delete goal</button>
+        </div>
+        <div class="panel">
+          <h2>Deposit history</h2>
+          <ul id="history" class="history"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Screen reader announcements -->
+    <div id="live" class="sr-only" aria-live="polite"></div>
+
+    <!-- Goal dialog (create + edit) -->
+    <dialog id="goalDialog" aria-labelledby="goalTitle">
+      <form id="goalForm" novalidate>
+        <h2 id="goalTitle"></h2>
+        <label for="name">Goal name</label>
+        <input id="name" type="text" />
+        <p class="err" id="nameErr"></p>
+        <label for="target">Target amount ($)</label>
+        <input id="target" type="number" step="0.01" />
+        <p class="err" id="targetErr"></p>
+        <label for="deadline">Deadline (optional)</label>
+        <input id="deadline" type="date" />
+        <div class="actions">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button class="btn">Save goal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Deposit dialog -->
+    <dialog id="depositDialog" aria-labelledby="depTitle">
+      <form id="depositForm" novalidate>
+        <h2 id="depTitle">Add deposit</h2>
+        <label for="amount">Amount ($)</label>
+        <input id="amount" type="number" step="0.01" />
+        <p class="err" id="amountErr"></p>
+        <label for="note">Note (optional)</label>
+        <input id="note" type="text" />
+        <div class="actions">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button class="btn">Add deposit</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Delete dialog -->
+    <dialog id="deleteDialog" aria-labelledby="delTitle">
+      <form method="dialog">
+        <h2 id="delTitle">Delete this goal?</h2>
+        <p>
+          This will permanently delete the goal and all its deposit history.
+        </p>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="button" class="btn danger" id="confirmDelete">
+            Delete goal
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
